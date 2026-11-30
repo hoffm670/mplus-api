@@ -1,4 +1,11 @@
+# DEPRECATED: mplus-api now runs via GitHub Actions (.github/workflows/daily_snapshot.yml).
+# This Dockerfile is kept for historical reference only and is no longer actively deployed.
+# Note: If revived, bind-mount firebase-admin-key.json at runtime rather than COPYing it into the image.
+
 FROM python:3.13-bookworm AS builder
+
+LABEL deprecated="true" \
+      description="Deprecated: mplus-api now runs via GitHub Actions (.github/workflows/daily_snapshot.yml)."
 
 COPY requirements-frozen.txt requirements-frozen.txt
 RUN pip3 install -r requirements-frozen.txt

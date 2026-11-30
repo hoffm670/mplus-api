@@ -1,3 +1,7 @@
+# DEPRECATED: mplus-api now runs via GitHub Actions (.github/workflows/daily_snapshot.yml).
+# This Dockerfile is kept for historical reference only and is no longer actively deployed.
+# Note: If revived, mount firebase-admin-key.json at runtime or use ADC rather than COPYing it into the image.
+
 ### Builder ###
 FROM python:3.13-alpine3.24 AS builder
 
@@ -13,6 +17,9 @@ RUN pyinstaller --onefile /app/main.py
 
 ### Executor ###
 FROM alpine:3.24
+
+LABEL deprecated="true" \
+      description="Deprecated: mplus-api now runs via GitHub Actions (.github/workflows/daily_snapshot.yml)."
 
 ARG WORKDIR="/mplus-api"
 WORKDIR $WORKDIR
