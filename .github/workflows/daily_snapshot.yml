@@ -28,10 +28,11 @@ jobs:
         with:
           python-version: '3.13'
           cache: 'pip'
+          cache-dependency-path: requirements-frozen.txt
 
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
+          pip install -r requirements-frozen.txt
 
       - name: Create Firebase Admin Key
         env:
