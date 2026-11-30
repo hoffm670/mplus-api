@@ -1,5 +1,5 @@
 ### Builder ###
-FROM python:3.13-alpine AS builder
+FROM python:3.13-alpine3.24 AS builder
 
 RUN apk add binutils
 
@@ -12,7 +12,7 @@ RUN pyinstaller --onefile /app/main.py
 
 
 ### Executor ###
-FROM alpine:3.21
+FROM alpine:3.24
 
 ARG WORKDIR="/mplus-api"
 WORKDIR $WORKDIR
